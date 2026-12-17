@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernprogramm Alkalimetalle</title>
+<meta name="description" content="Lernprogramm zum Chemie-Arbeitsheft Alkalimetalle, Klasse 9">
+<meta name="theme-color" content="#2457D6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alkalimetalle">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+/* Layout: eine schmale Spalte fürs Handy; Indikator-Farbband als Erkennungszeichen */
+:root{
+  --bg:#F3F6FB; --surface:#FFFFFF; --surface2:#F7F9FD; --ink:#142033; --muted:#566377; --line:#D8DFEA;
+  --accent:#2457D6; --accent-ink:#FFFFFF; --accent-soft:#E5ECFC;
+  --ok:#17703F; --ok-bg:#DFF3E7; --bad:#B02E2B; --bad-bg:#FBE5E4; --hint:#6F4A00; --hint-bg:#FFF0CF;
+  --exp-bg:#E6F3F1; --exp-line:#9CCFC8; --exp-ink:#0B5249;
+  --spectrum:linear-gradient(90deg,#D93A2B,#E8832A,#E8C92F,#4CAF50,#2F6BD6,#6C3FB5);
+  --font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-head:'Space Grotesk',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1520; --surface:#162131; --surface2:#1B283B; --ink:#E7EDF6; --muted:#9BA9BC; --line:#2B3A50;
+  --accent:#7FA6FF; --accent-ink:#0E1520; --accent-soft:#1E2E4F;
+  --ok:#69D494; --ok-bg:#16382A; --bad:#FF8F8B; --bad-bg:#40201F; --hint:#F1C86A; --hint-bg:#3A2E12;
+  --exp-bg:#12312E; --exp-line:#2C6A63; --exp-ink:#8FE0D6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1520; --surface:#162131; --surface2:#1B283B; --ink:#E7EDF6; --muted:#9BA9BC; --line:#2B3A50;
+  --accent:#7FA6FF; --accent-ink:#0E1520; --accent-soft:#1E2E4F;
+  --ok:#69D494; --ok-bg:#16382A; --bad:#FF8F8B; --bad-bg:#40201F; --hint:#F1C86A; --hint-bg:#3A2E12;
+  --exp-bg:#12312E; --exp-line:#2C6A63; --exp-ink:#8FE0D6; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;
+  -webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 .8em}
+b{font-weight:600}
+button{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.spectrum{height:6px;background:var(--spectrum);border-radius:3px}
+
+/* Startseite */
+.hero{padding:28px 0 8px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.hero h1{font-size:2rem;margin-bottom:10px}
+.hero p{color:var(--muted);max-width:56ch}
+.how{display:grid;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
+.how li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.how b{color:var(--accent)}
+.overall{margin:18px 0 6px;font-size:.9rem;color:var(--muted)}
+.list{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.ds{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:76px;text-decoration:none;color:inherit}
+.ds:hover{border-color:var(--accent)}
+.dsn{grid-row:span 2;font:700 1.6rem var(--font-head);color:var(--accent);min-width:2ch;text-align:center}
+.dst{font:600 1.05rem var(--font-head)}
+.dss{font-size:.88rem;color:var(--muted);grid-column:2}
+.dsp{grid-column:2/4;display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted)}
+.bar{flex:1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.arrow{font-size:1.3rem;color:var(--muted)}
+.note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--exp-bg);border:1px solid var(--exp-line);color:var(--exp-ink);font-size:.92rem}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--muted);cursor:pointer;margin-top:18px;min-height:44px}
+
+/* Kopfleiste in einer Doppelstunde */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:10px 0 8px;margin-bottom:6px}
+.topin{display:flex;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.topt{flex:1;min-width:0}
+.topt b{display:block;font:600 .95rem var(--font-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topt .bar{margin-top:6px}
+.topt small{color:var(--muted);font-size:.75rem}
+
+/* Inhalt */
+.dshead{padding:14px 0 6px}
+.dshead .eyebrow{color:var(--accent)}
+.dshead h1{font-size:1.65rem;margin-bottom:8px}
+.dshead p{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:16px}
+.card h2{font-size:1.25rem;margin-bottom:10px}
+.card h3{font-size:1.02rem;margin:18px 0 8px}
+.card ul{margin:0 0 .8em;padding-left:1.2em}
+.card li{margin-bottom:.3em}
+.leit{margin:10px 0 0;padding-left:1.1em}
+.merke{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.97rem}
+.merke::before{content:"Merke";display:block;font:700 .72rem var(--font-head);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.exp{background:var(--exp-bg);border:1px solid var(--exp-line);color:var(--exp-ink);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+.exp::before{content:"Im Unterricht";display:block;font:700 .72rem var(--font-head);letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.eq{font-family:var(--font-head);font-size:1rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;max-width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:.88rem}
+.chip i{width:22px;height:22px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.chip small{color:var(--muted)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:600}
+.flow{display:grid;gap:0;margin:12px 0}
+.node{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.node small{display:block;font-weight:400;color:var(--muted)}
+.edge{padding:6px 14px;color:var(--accent);font-size:.9rem}
+.sub{font:700 .72rem var(--font-head);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 0 -6px}
+
+/* Aufgaben */
+.q{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.qn{font:700 .8rem var(--font-head);background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:2px 8px}
+.qt{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qtext{font-weight:500;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.bad){opacity:.7}
+.gaptext{line-height:2.4}
+select{font:inherit;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px;max-width:100%}
+select.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+select.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.row span{font-weight:500}
+.qact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:46px;padding:0 20px;font-weight:600;cursor:pointer}
+.btn.alt{background:none;color:var(--accent);border:1.5px solid var(--accent)}
+.fb{margin-top:10px;border-radius:10px;padding:0;font-size:.95rem}
+.fb:not(:empty){padding:10px 14px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.hint{background:var(--hint-bg);color:var(--hint)}
+.fb.ok b{color:inherit}
+.score{margin-top:18px;background:var(--accent-soft);border-radius:12px;padding:14px 16px}
+.score b{font:700 1.2rem var(--font-head)}
+.sumgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sumcard{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sumcard h3{margin:0 0 6px;font-size:1rem}
+.sumcard p:last-child{margin:0}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:420px){.row{grid-template-columns:1fr}.hero h1{font-size:1.75rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ---------- Hilfen für den Inhalt ---------- */
+const mc=(q,opts,ans,why,hint)=>({t:'mc',q,opts,ans,why,hint});
+const multi=(q,opts,ans,why)=>({t:'multi',q,opts,ans,why});
+const gap=(q,text,ans,bank,why,swap)=>({t:'gap',q,text,ans,bank,why,swap});
+const match=(q,pairs,extra,why)=>({t:'match',q,pairs,extra:extra||[],why});
+const sw=a=>`<div class="sw">${a.map(x=>`<span class="chip"><i style="background:${x[1]}"></i>${x[0]}${x[2]?` <small>${x[2]}</small>`:''}</span>`).join('')}</div>`;
+const eq=a=>a.map(x=>`<div class="eq">${x}</div>`).join('');
+const UI=sw([['rot','#D93A2B','sauer'],['orange','#E8832A'],['gelb','#E8C92F'],['grün','#4CAF50','neutral'],['blau','#2F6BD6','alkalisch'],['violett','#6C3FB5','stark alkalisch']]);
+const RK=sw([['rot / pink','#E0457B','sauer'],['violett','#7B4FB5','neutral'],['blau','#3F6FD1','alkalisch'],['grün','#2FA38A','alkalisch'],['gelb','#D9C22E','stark alkalisch']]);
+
+/* ---------- Inhalt: Doppelstunden 1 bis 5 ---------- */
+const DS=[
+/* ===== DS 1 ===== */
+{id:1,titel:'Alkali- und Erdalkalimetalle',sub:'Vorkommen, Bedeutung und Eigenschaften',
+ einstieg:`<p>Natrium muss unter Öl liegen, Strontium färbt Feuerwerk rot und Calcium steckt in deinen Knochen. Was haben diese Metalle gemeinsam?</p><ul class="leit"><li>Woran erkennt man Alkali- und Erdalkalimetalle, zum Beispiel an der Flammenfarbe?</li><li>Warum reagieren sie so heftig mit anderen Stoffen?</li></ul>`,
+ sections:[
+ {h:'Wo stehen die Metalle im Periodensystem?',
+  html:`<p>Die <b>Alkalimetalle</b> stehen in der <b>1. Hauptgruppe</b> des Periodensystems: Lithium, Natrium, Kalium und weitere. Die <b>Erdalkalimetalle</b> stehen in der <b>2. Hauptgruppe</b>: Magnesium, Calcium, Strontium und weitere.</p><p>Im Alltag begegnen dir ihre Verbindungen häufig: Natrium im Speisesalz, Kalium in Düngemitteln, Calcium in Knochen, Zähnen und Milch, Strontium im roten Feuerwerk.</p>`,
+  qs:[
+   gap('Ergänze die Hauptgruppen.','Alkalimetalle stehen in der {0}. Hauptgruppe, Erdalkalimetalle in der {1}. Hauptgruppe.',['1','2'],['1','2','7','8'],'Alkalimetalle: 1. Hauptgruppe, Erdalkalimetalle: 2. Hauptgruppe.'),
+   match('Ordne jedem Metall ein Beispiel aus dem Alltag zu.',[['Natrium','Speisesalz'],['Kalium','Düngemittel'],['Calcium','Knochen und Zähne'],['Strontium','rotes Feuerwerk']],['Kerzenwachs'],'Natrium im Speisesalz, Kalium im Dünger, Calcium in Knochen und Zähnen, Strontium im roten Feuerwerk.')
+  ]},
+ {h:'Flammenfärbung',
+  html:`<p>Gibt man Salze dieser Metalle in die Brennerflamme, färbt sich die Flamme in einer typischen Farbe. So kann man die Metalle erkennen.</p>${sw([['Natrium','#F2D21B','gelb'],['Kalium','#8E5BD0','violett'],['Calcium','#D2552B','ziegelrot'],['Strontium','#C4143C','karminrot']])}<div class="exp">Die Flammenfärbung probierst du im Unterricht selbst aus. Trage deine Beobachtungen in dein Heft ein.</div><div class="merke">Na gelb · K violett · Ca ziegelrot · Sr karminrot</div>`,
+  qs:[
+   match('Welche Flammenfarbe gehört zu welchem Metall?',[['Natrium','gelb'],['Kalium','violett'],['Calcium','ziegelrot'],['Strontium','karminrot']],['grün'],'Na gelb, K violett, Ca ziegelrot, Sr karminrot.'),
+   mc('Welches Metall sorgt im Feuerwerk für karminrote Farbe?',['Strontium','Natrium','Kalium','Magnesium'],0,'Strontium färbt die Flamme karminrot. Calcium ist ziegelrot, deshalb genau hinschauen.')
+  ]},
+ {h:'Warum sind sie so reaktionsfreudig?',
+  html:`<p>Alkalimetall-Atome haben <b>1 Außenelektron</b>, Erdalkalimetall-Atome haben <b>2 Außenelektronen</b>. Das Natrium-Atom hat zum Beispiel die Elektronenverteilung 2 / 8 / 1, das Calcium-Atom 2 / 8 / 8 / 2.</p><p>Atome mit 8 Außenelektronen sind besonders stabil. Metalle mit wenigen Außenelektronen erreichen das, indem sie diese Elektronen <b>leicht abgeben</b>. Deshalb reagieren sie so heftig mit anderen Stoffen.</p><div class="merke">Je leichter ein Atom seine Außenelektronen abgibt, desto reaktionsfreudiger ist das Metall.</div><p><b>Vertiefung:</b> Innerhalb einer Gruppe wächst die Reaktionsfreudigkeit nach unten. Kalium steht unter Natrium. Sein Außenelektron ist weiter vom Kern entfernt und lässt sich noch leichter abgeben.</p>`,
+  qs:[
+   gap('Ergänze den Text.','Alkalimetalle haben {0} Außenelektron(en), Erdalkalimetalle haben {1} Außenelektronen. Beide geben sie {2} ab und reagieren deshalb stark.',['1','2','leicht'],['1','2','8','leicht','schwer'],'1 und 2 Außenelektronen, die leicht abgegeben werden.'),
+   mc('Welche Elektronenverteilung hat ein Natrium-Atom (11 Elektronen)?',['2 / 8 / 1','2 / 9','1 / 8 / 2','2 / 8 / 2'],0,'Schale 1: 2, Schale 2: 8, Schale 3: 1. Das einzelne Außenelektron gibt Natrium leicht ab.'),
+   mc('Kalium steht in der 1. Hauptgruppe unter Natrium. Wie reagiert Kalium mit Wasser?',['heftiger als Natrium','schwächer als Natrium','genau wie Natrium','gar nicht'],0,'Das Außenelektron ist weiter vom Kern entfernt und wird noch leichter abgegeben.')
+  ]},
+ {h:'Reaktionen mit Sauerstoff und Wasser',
+  html:`<p><b>Magnesium verbrennt</b> mit grellem Licht zu einem weißen Pulver, dem Magnesiumoxid.</p>${eq(['Magnesium + Sauerstoff → Magnesiumoxid','2 Mg + O₂ → 2 MgO'])}<p><b>Natrium reagiert mit Wasser</b> heftig: Es zischt, schmilzt und bildet ein Gas. Der Universalindikator färbt sich blau bis violett, die Lösung ist also alkalisch.</p>${eq(['Natrium + Wasser → Natriumhydroxid + Wasserstoff','2 Na + 2 H₂O → 2 NaOH + H₂'])}<p>Weil Natrium sofort mit Luftfeuchtigkeit reagiert, bewahrt man es <b>unter Schutzöl</b> auf.</p><div class="exp">Den Natrium-Versuch führt nur die Lehrkraft hinter der Schutzscheibe durch.</div>`,
+  qs:[
+   mc('Wie lautet die Wortgleichung für die Verbrennung von Magnesium?',['Magnesium + Sauerstoff → Magnesiumoxid','Magnesium + Wasser → Magnesiumhydroxid','Magnesium + Wasserstoff → Magnesiumhydrid','Magnesiumoxid → Magnesium + Sauerstoff'],0,'Magnesium reagiert mit dem Sauerstoff der Luft zu Magnesiumoxid.'),
+   mc('Welche Formelgleichung ist richtig?',['2 Mg + O₂ → 2 MgO','Mg + O₂ → MgO','Mg + O₂ → MgO₂','2 Mg + 2 O₂ → 2 MgO'],0,'Auf beiden Seiten müssen gleich viele Atome stehen: 2 Mg, 2 O.'),
+   gap('Ergänze die Wortgleichung.','Natrium + Wasser → {0} + {1}',['Natriumhydroxid','Wasserstoff'],['Natriumhydroxid','Wasserstoff','Sauerstoff','Natriumoxid'],'Es entstehen Natriumhydroxid (alkalisch) und Wasserstoff (Gas).',[0,1]),
+   mc('Warum muss Natrium unter Schutzöl aufbewahrt werden?',['Es reagiert sofort mit Luftfeuchtigkeit und könnte sich entzünden.','Es ist sonst zu hart.','Es würde verdunsten.','Öl macht Natrium reaktionsfreudiger.'],0,'Ohne Öl würde es sofort mit der Feuchtigkeit der Luft reagieren und sich erhitzen.')
+  ]}
+ ],
+ check:[
+  mc('Welche Aussage ist FALSCH?',['Alkalimetalle haben 1 Außenelektron.','Calcium ist ein Erdalkalimetall.','Natrium wird in Wasser aufbewahrt.','Strontium erzeugt rote Flammen im Feuerwerk.'],2,'Natrium bewahrt man in Schutzöl auf, nicht in Wasser. Mit Wasser reagiert es heftig.'),
+  gap('Ergänze die Flammenfarben.','Natrium färbt die Flamme {0}, Kalium färbt sie {1}.',['gelb','violett'],['gelb','violett','ziegelrot','karminrot'],'Natrium gelb, Kalium violett.'),
+  mc('Warum sind Alkalimetalle besonders reaktionsfreudig?',['Sie haben nur 1 Außenelektron, das sie leicht abgeben.','Sie haben 8 Außenelektronen.','Sie sind sehr schwer.','Sie stehen in der 7. Hauptgruppe.'],0,'Wenige Außenelektronen werden leicht abgegeben.'),
+  mc('Was entsteht, wenn Natrium mit Wasser reagiert?',['Natriumhydroxid und Wasserstoff','Natriumoxid und Sauerstoff','Natriumchlorid und Wasser','Nur Wasserstoff'],0,'Natrium + Wasser → Natriumhydroxid + Wasserstoff.'),
+  mc('Magnesium + Sauerstoff → ?',['Magnesiumoxid','Magnesiumhydroxid','Magnesiumchlorid','Magnesiumcarbonat'],0,'Bei der Verbrennung entsteht Magnesiumoxid.'),
+  multi('Welche zwei Aussagen sind richtig?',['Erdalkalimetalle stehen in der 2. Hauptgruppe.','Natrium bewahrt man unter Wasser auf.','Alle Erdalkalimetalle haben 1 Außenelektron.','Calcium färbt die Flamme ziegelrot.','Kalium färbt die Flamme gelb.'],[0,3],'Erdalkalimetalle: 2. Hauptgruppe. Calcium: ziegelrot.')
+ ],
+ summary:[
+  {h:'1 · Alkali- und Erdalkalimetalle',html:`<p>Alkalimetalle: 1. Hauptgruppe, 1 Außenelektron (Li, Na, K). Erdalkalimetalle: 2. Hauptgruppe, 2 Außenelektronen (Mg, Ca, Sr).</p>`},
+  {h:'2 · Flammenfärbung',html:`<p>Natrium gelb · Kalium violett · Calcium ziegelrot · Strontium karminrot</p>`},
+  {h:'3 · Reaktionsfreudigkeit',html:`<p>Wenige Außenelektronen werden leicht abgegeben. Darum reagieren die Metalle heftig. Natrium liegt unter Schutzöl.</p>`},
+  {h:'4 · Wichtige Gleichungen',html:eq(['2 Mg + O₂ → 2 MgO','2 Na + 2 H₂O → 2 NaOH + H₂'])}
+ ]},
+
+/* ===== DS 2 ===== */
+{id:2,titel:'Metallhydroxide und alkalische Lösungen',sub:'Entstehung, Bau und Eigenschaften',
+ einstieg:`<p>Laugenbrezel, Abflussreiniger und Seife haben etwas gemeinsam: Sie enthalten Metallhydroxide oder deren Lösungen.</p><ul class="leit"><li>Was sind Metallhydroxide und wie entstehen sie?</li><li>Wie sind sie aufgebaut, und welche Eigenschaften haben sie?</li><li>Wie weist man alkalische Lösungen nach und wie geht man sicher mit ihnen um?</li></ul>`,
+ sections:[
+ {h:'Wie entstehen Metallhydroxide?',
+  html:`<p>Aus DS 1 kennst du die Reaktion von Natrium mit Wasser. Allgemein gilt der <b>Weg 1</b>:</p>${eq(['Metall + Wasser → Metallhydroxid + Wasserstoff'])}<p>Beispiele:</p>${eq(['2 Na + 2 H₂O → 2 NaOH + H₂','2 K + 2 H₂O → 2 KOH + H₂','Ca + 2 H₂O → Ca(OH)₂ + H₂'])}<p>Calcium reagiert ruhiger als Natrium. Die Lösung wird trüb, weil Calciumhydroxid nur wenig löslich ist. Der Universalindikator färbt sich blau bis violett.</p><div class="exp">Die Reaktion von Calcium mit Wasser beobachtest du im Unterricht. Notiere Gasbläschen, Trübung und Indikatorfarbe.</div>`,
+  qs:[
+   mc('Wie lautet die Wortgleichung für Kalium + Wasser?',['Kalium + Wasser → Kaliumhydroxid + Wasserstoff','Kalium + Wasser → Kaliumoxid + Sauerstoff','Kalium + Wasser → Kaliumchlorid + Wasserstoff','Kalium + Wasser → Kaliumhydroxid'],0,'Metall + Wasser → Metallhydroxid + Wasserstoff.'),
+   mc('Welche Formelgleichung für Calcium + Wasser ist richtig?',['Ca + 2 H₂O → Ca(OH)₂ + H₂','Ca + H₂O → CaOH + H₂','Ca + 2 H₂O → CaO + H₂O','2 Ca + 2 H₂O → 2 CaOH + H₂'],0,'Calcium bildet Ca²⁺-Ionen, dazu passen zwei OH⁻-Ionen: Ca(OH)₂.'),
+   gap('Ergänze die allgemeine Gleichung.','Metall + Wasser → {0} + {1}',['Metallhydroxid','Wasserstoff'],['Metallhydroxid','Wasserstoff','Metalloxid','Sauerstoff'],'Es entstehen ein Metallhydroxid und Wasserstoff.',[0,1]),
+   mc('Welcher Stoff macht die Lösung alkalisch?',['das Metallhydroxid mit seinen OH⁻-Ionen','der Wasserstoff','das Wasser','das Metall'],0,'Die Hydroxid-Ionen (OH⁻) lassen den Indikator blau bis violett werden.')
+  ]},
+ {h:'Das Hydroxid-Ion und der Ionenkristall',
+  html:`<p>Das <b>Hydroxid-Ion</b> hat die Formel <b>OH⁻</b>. Es besteht aus einem Sauerstoff- und einem Wasserstoffatom, ist also ein <b>zusammengesetztes Ion</b>. Es ist einfach negativ geladen, denn es hat ein Elektron mehr als Protonen.</p><p>Metallhydroxide bestehen aus positiven Metall-Ionen und negativen Hydroxid-Ionen. Die Anziehung zwischen ihnen heißt <b>Ionenbindung</b>. Im <b>Ionenkristall</b> wechseln sich positive und negative Ionen regelmäßig ab. Deshalb sind Metallhydroxide fest und kristallin.</p><div class="tw"><table><tr><th>Formel</th><th>Ionen</th></tr><tr><td>NaOH</td><td>Na⁺ und OH⁻</td></tr><tr><td>KOH</td><td>K⁺ und OH⁻</td></tr><tr><td>Mg(OH)₂</td><td>Mg²⁺ und 2 OH⁻</td></tr><tr><td>Ca(OH)₂</td><td>Ca²⁺ und 2 OH⁻</td></tr></table></div>`,
+  qs:[
+   mc('Welche Beschreibung des Hydroxid-Ions ist richtig?',['OH⁻: aus einem O- und einem H-Atom, einfach negativ geladen','OH⁺: aus einem O- und einem H-Atom, einfach positiv geladen','O²⁻: einzelnes Sauerstoff-Ion','H₂O: neutrales Teilchen'],0,'OH⁻ ist ein zusammengesetztes, einfach negativ geladenes Ion.'),
+   match('Aus welchen Ionen bestehen diese Metallhydroxide?',[['NaOH','Na⁺ und OH⁻'],['KOH','K⁺ und OH⁻'],['Mg(OH)₂','Mg²⁺ und 2 OH⁻'],['Ca(OH)₂','Ca²⁺ und 2 OH⁻']],['Ca⁺ und 2 OH⁻'],'Die Ladungen müssen sich ausgleichen: Mg²⁺ braucht zwei OH⁻, Na⁺ nur eines.'),
+   mc('Was ist die Ionenbindung?',['Die Anziehung zwischen positiv und negativ geladenen Ionen.','Die Abstoßung gleich geladener Ionen.','Die Bindung zwischen zwei Wasserstoffatomen.','Die Bindung zwischen Metall und Gas.'],0,'Entgegengesetzt geladene Ionen ziehen sich an.')
+  ]},
+ {h:'Laugen und ihr Nachweis',
+  html:`<p>Eine <b>Lauge</b> ist die wässrige Lösung eines Metallhydroxids. Sie enthält OH⁻-Ionen und reagiert <b>alkalisch</b>.</p><div class="tw"><table><tr><th>Metallhydroxid</th><th>Lösung heißt</th></tr><tr><td>NaOH</td><td>Natronlauge</td></tr><tr><td>KOH</td><td>Kalilauge</td></tr><tr><td>Ca(OH)₂</td><td>Kalkwasser</td></tr></table></div><p>Alkalische Lösungen weist man mit <b>Universalindikator</b> nach: Er färbt sich blau bis violett. In neutralem Wasser ist er grün.</p>${UI}<div class="exp">Im Unterricht prüfst du Natronlauge, Kalkwasser und destilliertes Wasser mit Universalindikator. Schutzbrille tragen!</div>`,
+  qs:[
+   match('Ordne Formel und Name der Lösung zu.',[['NaOH','Natronlauge'],['KOH','Kalilauge'],['Ca(OH)₂','Kalkwasser']],['Salzwasser'],'NaOH: Natronlauge, KOH: Kalilauge, Ca(OH)₂: Kalkwasser.'),
+   mc('Welche Farbe zeigt Universalindikator in Natronlauge?',['blau bis violett','rot','gelb','grün'],0,'Alkalische Lösungen färben Universalindikator blau bis violett.'),
+   mc('Was ist eine Lauge?',['Eine wässrige Lösung eines Metallhydroxids mit OH⁻-Ionen.','Ein festes Metallhydroxid ohne Wasser.','Eine saure Lösung.','Ein Gas.'],0,'Lauge = wässrige Lösung eines Metallhydroxids.')
+  ]},
+ {h:'Eigenschaften und Sicherheit',
+  html:`<p>Metallhydroxide sind fest und kristallin, lösen sich (meist) in Wasser und wirken <b>ätzend</b>. Die <b>Lösung leitet den Strom</b>, weil die Ionen frei beweglich sind. Im <b>festen</b> Metallhydroxid sitzen die Ionen im Gitter an festen Plätzen. Deshalb leitet es nicht.</p><div class="merke">Laugen sind ätzend: immer Schutzbrille und Handschuhe tragen. Spritzer sofort mit viel Wasser spülen.</div><p><b>Laugenbrezel:</b> Der Bäcker taucht sie in stark verdünnte Natronlauge. Beim Backen reagiert die Lauge, die fertige Brezel gilt als unbedenklich. Das Tauchen macht aber nur der Bäcker mit Schutzausrüstung.</p>`,
+  qs:[
+   gap('Erkläre die Stromleitung.','Im festen Natriumhydroxid sitzen die Ionen im {0} an festen Plätzen. In Natronlauge sind sie frei {1}. Deshalb leitet die Lösung den elektrischen {2}.',['Ionenkristall','beweglich','Strom'],['Ionenkristall','Elektronen','beweglich','ortsfest','Strom','Wärme'],'Frei bewegliche Ionen transportieren die Ladung.'),
+   mc('Warum trägt man beim Umgang mit Laugen Schutzbrille und Handschuhe?',['Laugen sind ätzend und schädigen Haut und Augen.','Laugen sind sehr heiß.','Laugen sind explosiv.','Laugen färben die Haut.'],0,'Hydroxid-Lösungen wirken ätzend.'),
+   mc('Warum kann man Laugenbrezeln essen?',['Es wird nur stark verdünnte Lauge verwendet, die beim Backen reagiert.','Natronlauge ist ungefährlich.','Die Lauge wird mit Salz vermischt.','Die Brezel wird nach dem Backen gewaschen.'],0,'Verdünnt und beim Backen verbraucht, deshalb unbedenklich.')
+  ]}
+ ],
+ check:[
+  gap('Ergänze die Wortgleichung.','Kalium + Wasser → {0} + {1}',['Kaliumhydroxid','Wasserstoff'],['Kaliumhydroxid','Wasserstoff','Kaliumoxid','Sauerstoff'],'Kaliumhydroxid und Wasserstoff.',[0,1]),
+  mc('Was ist eine Lauge?',['Eine wässrige Lösung eines Metallhydroxids.','Ein festes Metall.','Eine Lösung von Zucker.','Ein saures Gas.'],0,'Lauge = Metallhydroxid in Wasser gelöst, mit OH⁻-Ionen.'),
+  match('Ordne zu.',[['NaOH','Natronlauge'],['KOH','Kalilauge'],['Ca(OH)₂','Kalkwasser']],[],'NaOH, KOH und Ca(OH)₂ ergeben die drei bekannten Laugen.'),
+  mc('Welche Farbe zeigt Universalindikator in Natronlauge?',['blau bis violett','rot','grün','farblos'],0,'Alkalisch: blau bis violett.'),
+  mc('Warum leitet Natronlauge den Strom, festes NaOH aber nicht?',['In der Lösung sind die Ionen frei beweglich, im Feststoff nicht.','Festes NaOH enthält keine Ionen.','Natronlauge enthält Metallatome.','Wasser leitet immer den Strom.'],0,'Im Ionenkristall sind die Ionen fest eingebaut.'),
+  multi('Nenne zwei Eigenschaften der Metallhydroxide.',['fest und kristallin','brennbar','ätzend','leiten als Feststoff den Strom','lösen sich nie in Wasser'],[0,2],'Metallhydroxide sind fest, kristallin und ätzend.')
+ ],
+ summary:[
+  {h:'1 · Entstehung',html:eq(['Metall + Wasser → Metallhydroxid + Wasserstoff','2 Na + 2 H₂O → 2 NaOH + H₂'])},
+  {h:'2 · Bau: Ionenkristall',html:`<p>Hydroxid-Ion: OH⁻ (O- und H-Atom, 1− geladen). NaOH: Na⁺ + OH⁻, Ca(OH)₂: Ca²⁺ + 2 OH⁻. Regelmäßiger Wechsel von positiven und negativen Ionen.</p>`},
+  {h:'3 · Laugen und Nachweis',html:`<p>Lauge = wässrige Lösung eines Metallhydroxids. NaOH Natronlauge, KOH Kalilauge, Ca(OH)₂ Kalkwasser. Universalindikator: blau bis violett.</p>`},
+  {h:'4 · Eigenschaften und Sicherheit',html:`<p>Fest, kristallin, ätzend. Lösung leitet Strom (bewegliche Ionen). Schutzbrille und Handschuhe tragen.</p>`}
+ ]},
+
+/* ===== DS 3 ===== */
+{id:3,titel:'Metalloxide, Kalk und Kalkkreislauf',sub:'Der zweite Weg zu Metallhydroxiden',
+ einstieg:`<p>Auf einer Baustelle wird Branntkalk (Calciumoxid) in kaltes Wasser gegeben. Es dampft und brodelt, obwohl niemand heizt.</p><ul class="leit"><li>Wie entstehen Metallhydroxide aus Metalloxiden?</li><li>Worin unterscheiden sich Weg 1 und Weg 2?</li><li>Welche Rolle spielt Calciumhydroxid beim Bauen?</li></ul><p><b>Denk nach:</b> Was entsteht deiner Meinung nach, wenn Calciumoxid mit Wasser reagiert?</p>`,
+ sections:[
+ {h:'Zwei Wege zu Metallhydroxiden',
+  html:`<p>Neben Metall + Wasser gibt es einen <b>zweiten Weg</b>: Metalloxid + Wasser.</p>${eq(['CaO + H₂O → Ca(OH)₂','MgO + H₂O → Mg(OH)₂'])}<p>Warum entsteht kein Wasserstoff? Im Metalloxid liegt das Metall schon als Ion vor (zum Beispiel Ca²⁺). Es gibt keine Elektronen mehr an Wasser ab.</p><div class="tw"><table><tr><th></th><th>Weg 1</th><th>Weg 2</th></tr><tr><td>Ausgangsstoffe</td><td>Metall + Wasser</td><td>Metalloxid + Wasser</td></tr><tr><td>Produkte</td><td>Metallhydroxid + Wasserstoff</td><td>Metallhydroxid</td></tr><tr><td>Gas?</td><td>ja (H₂)</td><td>nein</td></tr><tr><td>Beispiel</td><td>Ca + 2 H₂O → Ca(OH)₂ + H₂</td><td>CaO + H₂O → Ca(OH)₂</td></tr></table></div><p><b>Zwei Schritte zu Magnesiumhydroxid:</b></p>${eq(['2 Mg + O₂ → 2 MgO','MgO + H₂O → Mg(OH)₂'])}<p>Nicht jedes Metalloxid reagiert mit Wasser. Kupferoxid zum Beispiel nicht.</p>`,
+  qs:[
+   gap('Ergänze beide Wege.','Weg 1: Metall + Wasser → {0} + {1}. Weg 2: Metalloxid + Wasser → {2}.',['Metallhydroxid','Wasserstoff','Metallhydroxid'],['Metallhydroxid','Wasserstoff','Sauerstoff','Metallcarbonat'],'Nur bei Weg 1 entsteht zusätzlich Wasserstoff.',[0,1]),
+   mc('Warum entsteht bei Weg 2 kein Wasserstoff?',['Das Metall liegt im Oxid schon als Ion vor und gibt keine Elektronen mehr ab.','Das Oxid enthält keinen Sauerstoff.','Das Wasser reagiert nicht.','Wasserstoff verbrennt sofort.'],0,'Ca²⁺ im CaO hat seine Elektronen schon abgegeben.'),
+   mc('Was entsteht aus Natriumoxid und Wasser?',['Natriumhydroxid','Natrium und Sauerstoff','Natriumhydroxid und Wasserstoff','Natriumcarbonat'],0,'Metalloxid + Wasser → Metallhydroxid, ohne Gas.')
+  ]},
+ {h:'Exotherm und Indikatorfarben',
+  html:`<p>Calciumoxid reagiert stark <b>exotherm</b> mit Wasser: Die Temperatur steigt, es wird Wärme an die Umgebung abgegeben. Die Lösung färbt Universalindikator <b>blau bis violett</b>.</p><p>Magnesiumoxid erwärmt sich kaum. Der Indikator wird nur grünblau bis blau, oft erst nach einigen Minuten. Magnesiumhydroxid löst sich nämlich sehr schlecht in Wasser, es gelangen nur wenige OH⁻-Ionen in die Lösung.</p>${UI}<div class="exp">Im Unterricht vergleichst du Calciumoxid, Magnesiumoxid und Wasser. Calciumoxid reizt Haut und Augen, Schutzbrille tragen und Staub nicht aufwirbeln.</div>`,
+  qs:[
+   mc('Was bedeutet „exotherm“?',['Wärme wird an die Umgebung abgegeben.','Wärme wird aus der Umgebung aufgenommen.','Es entsteht immer ein Gas.','Die Reaktion läuft nur beim Erhitzen ab.'],0,'Exotherm: Die Temperatur steigt, Wärme wird frei.'),
+   mc('Was beobachtest du bei Calciumoxid in Wasser mit Universalindikator?',['Starke Erwärmung, Farbe blau bis violett','Abkühlung, Farbe rot','Keine Veränderung','Gasblasen und gelbe Farbe'],0,'Exotherm und alkalisch: Ca(OH)₂ entsteht.'),
+   mc('Warum färbt Magnesiumoxid den Indikator nur schwach?',['Magnesiumhydroxid ist sehr schwer löslich, es sind nur wenige OH⁻-Ionen in der Lösung.','Magnesiumoxid reagiert nicht.','Es entsteht eine Säure.','Magnesium ist ein Nichtmetall.'],0,'Wenig gelöstes Hydroxid heißt wenige OH⁻-Ionen und eine schwächere Farbe.')
+  ]},
+ {h:'Der Kalkkreislauf',
+  html:`<p>Kalk wird seit Jahrhunderten zum Bauen genutzt. Die drei Schritte bilden einen Kreislauf:</p><div class="flow"><div class="node">Kalkstein<small>CaCO₃</small></div><div class="edge">↓ <b>Kalkbrennen</b> (900 bis 1200 °C): CaCO₃ → CaO + CO₂</div><div class="node">Branntkalk<small>CaO</small></div><div class="edge">↓ <b>Kalklöschen</b> (stark exotherm): CaO + H₂O → Ca(OH)₂</div><div class="node">Löschkalk<small>Ca(OH)₂</small></div><div class="edge">↓ <b>Abbinden</b> (Mörtel mit CO₂ der Luft): Ca(OH)₂ + CO₂ → CaCO₃ + H₂O</div><div class="node">Kalkstein<small>CaCO₃, der Kreis ist geschlossen</small></div></div><p>Beim Abbinden entsteht wieder Calciumcarbonat. Deshalb wird der Mörtel hart wie Stein.</p>`,
+  qs:[
+   mc('In welcher Reihenfolge laufen die Schritte ab?',['Kalkbrennen → Kalklöschen → Abbinden','Kalklöschen → Kalkbrennen → Abbinden','Abbinden → Kalklöschen → Kalkbrennen','Kalkbrennen → Abbinden → Kalklöschen'],0,'Erst brennen, dann löschen, dann abbinden.'),
+   match('Ordne jedem Schritt seine Gleichung zu.',[['Kalkbrennen','CaCO₃ → CaO + CO₂'],['Kalklöschen','CaO + H₂O → Ca(OH)₂'],['Abbinden','Ca(OH)₂ + CO₂ → CaCO₃ + H₂O']],[],'Brennen: CO₂ wird frei. Löschen: Wasser wird gebunden. Abbinden: CO₂ wird gebunden.'),
+   gap('Ergänze.','Beim Kalkbrennen entstehen Calciumoxid und {0}. Beim Kalklöschen entsteht {1}.',['Kohlenstoffdioxid','Calciumhydroxid'],['Kohlenstoffdioxid','Wasserstoff','Calciumhydroxid','Calciumcarbonat','Natriumhydroxid'],'CaCO₃ → CaO + CO₂, dann CaO + H₂O → Ca(OH)₂.')
+  ]},
+ {h:'CO₂-Nachweis und Sicherheit',
+  html:`<p>Leitet man Kohlenstoffdioxid in klares <b>Kalkwasser</b>, wird es <b>weiß-trüb</b>. Es entsteht schwer lösliches Calciumcarbonat:</p>${eq(['Ca(OH)₂ + CO₂ → CaCO₃ + H₂O'])}<p>So weist man Kohlenstoffdioxid nach, zum Beispiel in der Ausatemluft. Bei sehr langem Einblasen kann sich die Trübung wieder auflösen.</p><div class="exp">Im Unterricht bläst du mit einem Trinkhalm in Kalkwasser. Nur ausatmen, niemals ansaugen! Schutzbrille tragen.</div><p><b>Sicherheit auf der Baustelle:</b> Branntkalk reagiert exotherm mit Feuchtigkeit. Branntkalk und Löschkalk schädigen Augen und Haut. Maurer tragen deshalb Schutzbrille und Handschuhe.</p>`,
+  qs:[
+   mc('Was beobachtest du, wenn CO₂ in Kalkwasser geleitet wird?',['Das Kalkwasser wird weiß-trüb.','Das Kalkwasser färbt sich blau.','Das Kalkwasser bleibt klar und wird heiß.','Es fällt ein rotbrauner Feststoff aus.'],0,'Es entsteht Calciumcarbonat als weißer Feststoff.'),
+   mc('Welcher Stoff macht das Kalkwasser trüb?',['Calciumcarbonat','Calciumoxid','Calciumhydroxid','Wasserstoff'],0,'CaCO₃ ist schwer löslich und fällt aus.'),
+   mc('Warum tragen Maurer beim Kalklöschen Schutzbrille und Handschuhe?',['Branntkalk und Löschkalk schädigen Augen und Haut.','Kalk ist radioaktiv.','Kalk riecht stark.','Kalk färbt die Haut dauerhaft.'],0,'Calciumoxid reagiert exotherm mit Feuchtigkeit, Calciumhydroxid ist ätzend.')
+  ]}
+ ],
+ check:[
+  mc('Was entsteht, wenn Calciumoxid mit Wasser reagiert?',['Calciumhydroxid, Ca(OH)₂','Calcium und Wasserstoff','Calciumcarbonat','Calciumchlorid'],0,'CaO + H₂O → Ca(OH)₂.'),
+  gap('Ergänze.','Weg 1: Metall + Wasser → Metallhydroxid + {0}. Weg 2: Metalloxid + Wasser → {1}.',['Wasserstoff','Metallhydroxid'],['Wasserstoff','Metallhydroxid','Sauerstoff','Metallcarbonat'],'Weg 2 liefert kein Gas.'),
+  mc('Was bedeutet „exotherm“?',['Wärme wird abgegeben.','Wärme wird aufgenommen.','Es entsteht ein Feststoff.','Es entsteht eine Säure.'],0,'Exotherm: Wärme wird an die Umgebung abgegeben.'),
+  mc('Welche Aussage ist FALSCH?',['Branntkalk reagiert mit Wasser exotherm.','Bei der Reaktion von Metalloxid mit Wasser entsteht Wasserstoff.','Kalkwasser wird durch Kohlenstoffdioxid trüb.','Calciumhydroxid-Lösung ist alkalisch.'],1,'Bei Metalloxid + Wasser entsteht nur das Metallhydroxid, kein Wasserstoff.'),
+  mc('Wie weist man Kohlenstoffdioxid nach?',['Man leitet das Gas in klares Kalkwasser: weiße Trübung.','Man hält eine Flamme daran: Knall.','Man gibt Indikator zu: Farbe rot.','Man erhitzt es.'],0,'Trübung durch Calciumcarbonat.'),
+  mc('Wie heißen die drei Schritte des Kalkkreislaufs in der richtigen Reihenfolge?',['Kalkbrennen, Kalklöschen, Abbinden','Kalklöschen, Kalkbrennen, Abbinden','Abbinden, Kalkbrennen, Kalklöschen','Kalkbrennen, Abbinden, Kalklöschen'],0,'Brennen, löschen, abbinden.')
+ ],
+ summary:[
+  {h:'1 · Zwei Wege zu Metallhydroxiden',html:eq(['Weg 1: Metall + Wasser → Metallhydroxid + Wasserstoff','Weg 2: Metalloxid + Wasser → Metallhydroxid','CaO + H₂O → Ca(OH)₂ · MgO + H₂O → Mg(OH)₂'])},
+  {h:'2 · Energie und Nachweis',html:`<p>Beim Kalklöschen wird Wärme abgegeben: exotherm. Universalindikator: neutral grün, alkalisch blau bis violett.</p>`},
+  {h:'3 · Kalkkreislauf',html:eq(['Kalkbrennen: CaCO₃ → CaO + CO₂','Kalklöschen: CaO + H₂O → Ca(OH)₂','Abbinden: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O'])},
+  {h:'4 · CO₂-Nachweis und Sicherheit',html:`<p>Kalkwasser wird durch CO₂ trüb, weil Calciumcarbonat entsteht. Beim Arbeiten mit Kalk trage ich Schutzbrille und Handschuhe, weil Kalk Augen und Haut schädigt.</p>`}
+ ]},
+
+/* ===== DS 4 ===== */
+{id:4,titel:'Rotkohl untersuchen',sub:'Ein Indikator aus der Küche',
+ einstieg:`<p>Dasselbe Gemüse heißt Rotkohl oder Blaukraut. Beim Kochen mit Äpfeln oder Essig wird es rot, mit etwas Natron blau.</p><ul class="leit"><li>Wie gewinnt man den Farbstoff aus Rotkohl?</li><li>Welche Farben zeigt er in sauren, neutralen und alkalischen Lösungen?</li><li>Was kann er im Vergleich zum Universalindikator?</li></ul><p><b>Denk nach:</b> Warum ändert der Kohl seine Farbe?</p>`,
+ sections:[
+ {h:'Was ist ein Indikator?',
+  html:`<p>Ein <b>Indikator</b> ist ein Stoff, dessen Farbe anzeigt, ob eine Lösung <b>sauer, neutral oder alkalisch</b> ist. Rotkohl enthält Farbstoffe aus der Gruppe der Anthocyane. Ihr Bau ändert sich je nach Lösung, und damit ändert sich die Farbe.</p><p>Der <b>Universalindikator</b> ist eine Mischung mehrerer Farbstoffe. Mit seiner Farbskala schätzt man den <b>pH-Wert</b> ab: unter 7 sauer, bei 7 neutral, über 7 alkalisch.</p>${UI}`,
+  qs:[
+   mc('Was ist ein Indikator?',['Ein Stoff, dessen Farbe anzeigt, ob eine Lösung sauer, neutral oder alkalisch ist.','Ein Stoff, der Metalle ordnet.','Ein Stoff, der Wärme freisetzt.','Ein Gas, das Kalkwasser trübt.'],0,'Der Farbwechsel zeigt den Zustand der Lösung an.'),
+   match('Ordne die pH-Werte ein.',[['pH 3','sauer'],['pH 7','neutral'],['pH 11','alkalisch']],[],'Unter 7 sauer, 7 neutral, über 7 alkalisch.'),
+   mc('Welche Farbe zeigt Universalindikator in neutraler Lösung?',['grün','rot','violett','farblos'],0,'Neutral: grün.')
+  ]},
+ {h:'Rotkohlindikator herstellen',
+  html:`<p>So gewinnst du den Farbstoff:</p><ul><li>Kohl in feine Streifen schneiden.</li><li>Farbstoff mit <b>heißem Wasser herauslösen</b> und etwa 10 Minuten ziehen lassen.</li><li>Den Auszug <b>filtrieren</b>: Die Kohlstücke bleiben im Filter zurück.</li></ul><div class="exp">Heißes Wasser gibt nur die Lehrkraft ein (Verbrühungsgefahr). Im Chemieraum wird nichts gegessen oder probiert.</div>`,
+  qs:[
+   gap('Ergänze die Herstellung.','Der Farbstoff wird mit {0} herausgelöst. Danach wird der Auszug {1}. Im Filter bleiben die {2} zurück.',['heißem Wasser','filtriert','Kohlstücke'],['heißem Wasser','Salzsäure','filtriert','destilliert','Kohlstücke','Farbstoff'],'Der Farbstoff ist gelöst, die Kohlstücke werden abgetrennt.'),
+   mc('Wozu dient das Filtrieren?',['Um den Auszug von den Kohlstücken zu trennen.','Um den Farbstoff zu erhitzen.','Um den Kohl zu neutralisieren.','Um Wasserstoff herzustellen.'],0,'Beim Filtrieren bleiben feste Stücke im Filter.')
+  ]},
+ {h:'Die Testreihe',
+  html:`<p>Rotkohlindikator zeigt viele Farben. Typische Ergebnisse (deine Farbtöne können abweichen):</p>${RK}<div class="tw"><table><tr><th>Lösung</th><th>pH (ca.)</th><th>Universal-indikator</th><th>Rotkohl</th></tr><tr><td>Salzsäure</td><td>1</td><td>rot</td><td>rot</td></tr><tr><td>Essig</td><td>2 bis 3</td><td>rot bis orange</td><td>rot bis pink</td></tr><tr><td>dest. Wasser</td><td>5,5 bis 7</td><td>gelbgrün bis grün</td><td>violett</td></tr><tr><td>Natron-Lösung</td><td>8 bis 9</td><td>grünblau bis blau</td><td>blau</td></tr><tr><td>Natronlauge</td><td>13</td><td>violett</td><td>grün bis gelb</td></tr></table></div><p>Das destilliertes Wasser dient in der Testreihe als <b>Vergleichsprobe</b>. Natronlauge hat den höchsten pH-Wert, ist also am stärksten alkalisch.</p><div class="exp">Im Unterricht testest du zwei Reihen: eine mit Universalindikator, eine mit Rotkohl. Schutzbrille tragen, für jede Lösung eine eigene Pipette nehmen.</div>`,
+  qs:[
+   match('Welche Farbe hat Rotkohlindikator in diesen Lösungen?',[['Essig','rot bis pink'],['destilliertes Wasser','violett'],['Natronlauge','grün bis gelb']],['orange'],'Sauer: rot bis pink. Neutral: violett. Stark alkalisch: grün bis gelb.'),
+   mc('Rotkohlindikator wird in einer Lösung grün. Was bedeutet das?',['Die Lösung ist alkalisch.','Die Lösung ist sauer.','Die Lösung ist neutral.','Die Lösung enthält Wasserstoff.'],0,'Blau bis grün zeigt alkalische Lösungen an.'),
+   mc('Warum braucht man in der Testreihe eine Probe mit destilliertem Wasser?',['Als neutrale Vergleichsprobe für die Farben.','Um die anderen Proben zu neutralisieren.','Um Wasserstoff nachzuweisen.','Weil destilliertes Wasser immer stark alkalisch ist.'],0,'Ohne Vergleich kann man die Farben schwerer einordnen.')
+  ]},
+ {h:'Indikatoren vergleichen und bewerten',
+  html:`<div class="tw"><table><tr><th></th><th>Rotkohlindikator</th><th>Universalindikator</th></tr><tr><td>Vorteil</td><td>selbst herstellbar, deutliche Farbwechsel</td><td>feste Farbskala, pH-Wert besser abschätzbar, gut wiederholbar</td></tr></table></div><p>Zwei Gruppen erhalten mit Rotkohl oft leicht verschiedene Farben. Gründe: unterschiedlich konzentrierter Auszug, unterschiedliche Tropfenzahl, Kohlsorte, verunreinigte Gläser.</p><p><b>Blaukraut:</b> Saure Zutaten wie Essig oder Äpfel machen den Kohl rötlich, weniger saure bis alkalische Zutaten wie Natron machen ihn bläulich. Es ändert sich der pH-Wert.</p><p>Eine Grenze der Methode: Zwischen pH 6 und 7 sind die Farbunterschiede schwer zu erkennen. Für genaue Werte nimmt man ein pH-Meter.</p>`,
+  qs:[
+   multi('Welche zwei Gründe können zu unterschiedlichen Farben bei zwei Gruppen führen?',['unterschiedlich konzentrierter Rotkohlauszug','Die Gruppen sitzen in verschiedenen Räumen.','unterschiedliche Tropfenzahl','Der Kohl ist immer blau.','Das Wasser ist rot.'],[0,2],'Konzentration und Tropfenzahl verändern den Farbton.'),
+   mc('Warum kann aus Rotkohl Blaukraut werden?',['Zutaten verändern den pH-Wert: Essig macht rötlich, Natron bläulich.','Der Kohl wird gefärbt.','Der Kohl wird zu heiß.','Rotkohl und Blaukraut sind verschiedene Pflanzen.'],0,'Der Farbstoff reagiert auf den pH-Wert.'),
+   mc('Welchen Vorteil hat der Rotkohlindikator?',['Man kann ihn selbst herstellen.','Er zeigt genauere pH-Werte als ein pH-Meter.','Er ist farblos.','Er zeigt nur saure Lösungen.'],0,'Selbst herstellbar mit deutlichen Farbwechseln. Genaue Werte liefert nur ein pH-Meter.')
+  ]}
+ ],
+ check:[
+  mc('Was ist ein Indikator?',['Ein Farbstoff, der saure, neutrale oder alkalische Lösungen anzeigt.','Ein Metall.','Ein Salz.','Eine Säure.'],0,'Er zeigt den Zustand einer Lösung durch seine Farbe.'),
+  gap('Ergänze die Herstellung.','Der Farbstoff wird mit {0} herausgelöst, der Auszug wird {1}.',['heißem Wasser','filtriert'],['heißem Wasser','kaltem Öl','filtriert','destilliert'],'Herauslösen und filtrieren.'),
+  mc('Welche Farbe zeigt Rotkohlindikator in Essig?',['rot bis pink','grün','violett','gelb'],0,'Saure Lösung: rot bis pink.'),
+  mc('Rotkohlindikator wird in einer Lösung grün. Was bedeutet das?',['Die Lösung ist alkalisch.','Die Lösung ist sauer.','Die Lösung ist neutral.','Es ist reines Wasser.'],0,'Grün gehört zu alkalischen Lösungen.'),
+  match('Ordne ein.',[['pH 3','sauer'],['pH 7','neutral'],['pH 11','alkalisch']],[],'Unter 7 sauer, 7 neutral, über 7 alkalisch.'),
+  mc('Welche Aussage ist FALSCH?',['Rotkohlindikator kann mehrere Farben zeigen.','Eine Lösung mit pH 10 ist alkalisch.','Rotkohlindikator liefert genauere pH-Werte als ein pH-Meter.','Universalindikator ist eine Farbstoffmischung.'],2,'Ein pH-Meter ist genauer als jede Farbabschätzung.')
+ ],
+ summary:[
+  {h:'1 · Indikator',html:`<p>Ein Indikator zeigt durch seine Farbe an, ob eine Lösung sauer, neutral oder alkalisch ist.</p>`},
+  {h:'2 · Herstellung von Rotkohlindikator',html:`<p>Kohl zerkleinern → Farbstoff mit heißem Wasser herauslösen → filtrieren.</p>`},
+  {h:'3 · Farben',html:`<p>Rotkohl: sauer rot/pink, neutral violett, alkalisch blau bis grün/gelb.<br>pH unter 7 sauer · pH 7 neutral · pH über 7 alkalisch.</p>`},
+  {h:'4 · Vergleich',html:`<p>Rotkohl: selbst herstellbar. Universalindikator: pH-Wert besser abschätzbar.</p>`}
+ ]},
+
+/* ===== DS 5 ===== */
+{id:5,titel:'Säuren und Neutralisation',sub:'Saure Lösungen, Salze und ihre Bedeutung',
+ einstieg:`<p>Sodbrennen, Zitronen und saurer Gartenboden: Überall spielen Säuren eine Rolle, und oft wirken Laugen als Gegenmittel.</p><ul class="leit"><li>Woran erkennt man saure Lösungen, und was haben sie gemeinsam?</li><li>Was passiert, wenn eine Säure auf eine Lauge trifft?</li><li>Welcher Stoff entsteht dabei, und wie macht man ihn sichtbar?</li></ul><p><b>Denk nach:</b> Was passiert, wenn man Salzsäure zu Natronlauge gibt?</p>`,
+ sections:[
+ {h:'Saure Lösungen und die pH-Skala',
+  html:`<p>Saure Lösungen enthalten <b>Oxonium-Ionen (H₃O⁺)</b>, alkalische Lösungen enthalten <b>Hydroxid-Ionen (OH⁻)</b>. Der pH-Wert zeigt, wie sauer oder alkalisch eine Lösung ist:</p>${sw([['0 bis 6','#D93A2B','sauer'],['7','#4CAF50','neutral'],['8 bis 14','#2F6BD6','alkalisch']])}<p>Je weiter der pH-Wert von 7 entfernt ist, desto stärker ist die Lösung sauer oder alkalisch. Salzsäure (pH etwa 1) ist stärker sauer als Essig (pH 2 bis 3). Natronlauge (pH etwa 13) ist stark alkalisch.</p>`,
+  qs:[
+   gap('Ergänze die Ionen.','Saure Lösungen enthalten {0}-Ionen, alkalische Lösungen enthalten {1}-Ionen.',['H₃O⁺','OH⁻'],['H₃O⁺','OH⁻','Na⁺','Cl⁻'],'Sauer: H₃O⁺. Alkalisch: OH⁻.'),
+   match('Ordne ein.',[['pH 2','sauer'],['pH 7','neutral'],['pH 12','alkalisch']],[],'Unter 7 sauer, 7 neutral, über 7 alkalisch.'),
+   mc('Welche Lösung ist stärker sauer?',['Salzsäure (pH etwa 1)','Essig (pH 2 bis 3)','Beide gleich stark','Natronlauge (pH 13)'],0,'Der kleinere pH-Wert bedeutet stärker sauer.')
+  ]},
+ {h:'Neutralisation',
+  html:`<p>Gibt man eine Säure zu einer Lauge, so reagieren sie miteinander. Das ist eine <b>Neutralisation</b>. Es entstehen ein <b>Salz</b> und <b>Wasser</b>, und Wärme wird frei.</p>${eq(['Salzsäure + Natronlauge → Natriumchlorid + Wasser','HCl + NaOH → NaCl + H₂O','H₃O⁺ + OH⁻ → 2 H₂O'])}<p>Die OH⁻-Ionen der Lauge werden von den H₃O⁺-Ionen der Säure verbraucht. Am <b>Neutralpunkt</b> sind kaum noch OH⁻-Ionen übrig. Universalindikator zeigt dann <b>grün</b>. Tropft man weiter Säure zu, wird er gelb, orange und schließlich rot.</p><div class="exp">Im Unterricht tropfst du Salzsäure zu Natronlauge mit Universalindikator und zählst die Tropfen bis zum Farbumschlag. Schutzbrille tragen.</div>`,
+  qs:[
+   gap('Ergänze die Wortgleichung.','Salzsäure + Natronlauge → {0} + {1}',['Natriumchlorid','Wasser'],['Natriumchlorid','Wasser','Wasserstoff','Natriumoxid'],'Bei der Neutralisation entstehen ein Salz und Wasser.',[0,1]),
+   mc('Welche Formelgleichung ist richtig?',['HCl + NaOH → NaCl + H₂O','HCl + NaOH → NaOH + HCl','HCl + NaOH → NaCl + H₂','HCl + NaOH → NaClO + H₂'],0,'Das Chlorid-Ion verbindet sich mit Na⁺ zu NaCl, H⁺ und OH⁻ werden zu Wasser.'),
+   mc('Welche Farbe zeigt Universalindikator am Neutralpunkt?',['grün','rot','violett','farblos'],0,'Neutral: grün.'),
+   mc('Welche Ionengleichung beschreibt die Neutralisation?',['H₃O⁺ + OH⁻ → 2 H₂O','Na⁺ + Cl⁻ → NaCl','H₂ + O₂ → H₂O','OH⁻ → H₂O'],0,'Die H₃O⁺- und OH⁻-Ionen bilden Wasser.')
+  ]},
+ {h:'Salze',
+  html:`<p>Das Salz <b>Natriumchlorid</b> (Kochsalz) besteht aus Na⁺- und Cl⁻-Ionen. Dampft man die neutralisierte Lösung ein, verdampft das Wasser. Die <b>Salzkristalle bleiben zurück</b>, weil die Ionen im Kristall durch die Ionenbindung fest zusammenhalten.</p><p>Weitere Neutralisationen:</p>${eq(['Salzsäure + Kalilauge → Kaliumchlorid + Wasser','Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O'])}`,
+  qs:[
+   match('Welches Salz entsteht mit Salzsäure?',[['Natronlauge','Natriumchlorid'],['Kalilauge','Kaliumchlorid'],['Magnesiumhydroxid','Magnesiumchlorid']],['Calciumcarbonat'],'Das Metall der Lauge bildet mit Chlorid das Salz.'),
+   mc('Was bleibt zurück, wenn man die neutralisierte Lösung eindampft?',['Natriumchlorid (Kochsalz)','Natronlauge','Wasserstoff','Salzsäure'],0,'Das Wasser verdampft, das Salz bleibt als Kristalle.'),
+   mc('Aus welchen Ionen besteht Natriumchlorid?',['Na⁺ und Cl⁻','Na⁻ und Cl⁺','Na²⁺ und Cl⁻','Na⁺ und OH⁻'],0,'Ein einfach positives Natrium-Ion und ein einfach negatives Chlorid-Ion.')
+  ]},
+ {h:'Neutralisation im Alltag und Sicherheit',
+  html:`<p><b>Sodbrennen:</b> Magensäure ist Salzsäure. Tabletten gegen Sodbrennen neutralisieren überschüssige Säure.</p><p><b>Gartenboden:</b> Saure Böden werden gekalkt. Das Kalkprodukt neutralisiert die Säure.</p><p><b>Verätzung durch Lauge:</b> Man spült mit viel Wasser und gibt <b>keine Säure</b> darauf. Eine Neutralisation setzt Wärme frei, und die Säure kann Haut und Augen zusätzlich schädigen. Wasser verdünnt die Lauge und spült sie ab.</p>`,
+  qs:[
+   mc('Eine Lauge spritzt auf die Haut. Was tust du?',['Mit viel Wasser spülen.','Mit Essig neutralisieren.','Abwischen und abwarten.','Mit Salzsäure spülen.'],0,'Wasser verdünnt, ohne neue Gefahr. Eine Neutralisation auf der Haut erzeugt Wärme.'),
+   match('Was wird neutralisiert?',[['Sodbrennen','Magensäure'],['Saurer Gartenboden','Säure im Boden'],['Lauge auf der Haut','nicht neutralisieren, mit Wasser spülen']],[],'Neutralisation hilft bei Säureüberschuss, aber nicht auf der Haut.')
+  ]}
+ ],
+ check:[
+  gap('Ergänze die Ionen.','Saure Lösungen enthalten {0}-Ionen, alkalische enthalten {1}-Ionen.',['H₃O⁺','OH⁻'],['H₃O⁺','OH⁻','Na⁺','Cl⁻'],'Sauer: H₃O⁺, alkalisch: OH⁻.'),
+  match('Ordne ein.',[['pH 2','sauer'],['pH 7','neutral'],['pH 12','alkalisch']],[],'Unter 7 sauer, 7 neutral, über 7 alkalisch.'),
+  mc('Was versteht man unter einer Neutralisation?',['Die Reaktion einer Säure mit einer Lauge, bei der ein Salz und Wasser entstehen.','Das Erhitzen einer Lösung.','Das Auflösen eines Salzes.','Die Herstellung eines Indikators.'],0,'Säure + Lauge → Salz + Wasser.'),
+  gap('Ergänze.','Salzsäure + Natronlauge → {0} + {1}',['Natriumchlorid','Wasser'],['Natriumchlorid','Wasser','Wasserstoff','Natriumoxid'],'Natriumchlorid und Wasser.',[0,1]),
+  mc('Was bleibt zurück, wenn man die neutralisierte Lösung eindampft?',['Natriumchlorid','Natronlauge','Salzsäure','Wasserstoff'],0,'Kochsalz.'),
+  mc('Welche Aussage ist FALSCH?',['Bei der Neutralisation entstehen ein Salz und Wasser.','Eine neutrale Lösung hat den pH-Wert 7.','Alkalische Lösungen enthalten überwiegend H₃O⁺-Ionen.','Natriumchlorid ist ein Salz.'],2,'Alkalische Lösungen enthalten überwiegend OH⁻-Ionen.')
+ ],
+ summary:[
+  {h:'1 · Saure und alkalische Lösungen',html:`<p>Sauer: H₃O⁺-Ionen, pH unter 7. Neutral: pH 7. Alkalisch: OH⁻-Ionen, pH über 7.</p>`},
+  {h:'2 · Neutralisation',html:eq(['Säure + Lauge → Salz + Wasser','HCl + NaOH → NaCl + H₂O','H₃O⁺ + OH⁻ → 2 H₂O'])},
+  {h:'3 · Salze',html:`<p>NaCl besteht aus Na⁺ und Cl⁻. Beim Eindampfen bleibt das Salz zurück.</p>`},
+  {h:'4 · Alltag und Sicherheit',html:`<p>Sodbrennen, Bodenkalkung. Bei Verätzung mit Lauge mit viel Wasser spülen, nicht mit Säure neutralisieren.</p>`}
+ ]}
+];
+
+/* ---------- Zustand ---------- */
+const KEY='alkali-lernprogramm-v1';
+const store=(()=>{
+  let m={done:{},first:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.done&&p.first)m=p}}catch(e){}
+  return{get:()=>m,save(){try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}},reset(){m={done:{},first:{}};this.save()}};
+})();
+DS.forEach(d=>{
+  d.sections.forEach((s,si)=>s.qs.forEach((q,qi)=>q.id=`d${d.id}s${si}q${qi}`));
+  d.check.forEach((q,qi)=>q.id=`d${d.id}c${qi}`);
+  d.all=[...d.sections.flatMap(s=>s.qs),...d.check];
+});
+const count=d=>d.all.filter(q=>store.get().done[q.id]).length;
+
+/* ---------- DOM-Hilfen ---------- */
+const app=document.getElementById('app');
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const collator=new Intl.Collator('de',{numeric:true});
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const TYPE={mc:'Auswahl',multi:'Mehrfachauswahl',gap:'Lückentext',match:'Zuordnung'};
+let refresh=()=>{};
+
+function record(q,ok){
+  const s=store.get();
+  if(!(q.id in s.first))s.first[q.id]=ok;
+  if(ok)s.done[q.id]=1;
+  store.save();refresh();
+}
+
+/* ---------- Aufgaben ---------- */
+function renderQ(q,num){
+  const card=el('div','q');
+  card.append(el('div','qhead',`<span class="qn">${num}</span><span class="qt">${TYPE[q.t]}${q.t==='multi'?` · wähle ${q.ans.length}`:''}</span>`));
+  card.append(el('p','qtext',q.q));
+  const body=el('div');card.append(body);
+  const act=el('div','qact');
+  const fb=el('div','fb');fb.setAttribute('role','status');fb.setAttribute('aria-live','polite');
+  card.append(act,fb);
+  let tries=0,over=false;
+  const was=!!store.get().done[q.id];
+
+  const ok=(rev)=>{fb.className='fb ok';fb.innerHTML=`<b>${rev?'Lösung:':'Richtig.'}</b> ${q.why||''}`;act.innerHTML='';over=true};
+  const wrong=(msg)=>{tries++;fb.className='fb hint';fb.textContent=msg||q.hint||'Noch nicht ganz. Lies die Erklärung oben noch einmal und versuche es erneut.';
+    if(tries>=2&&!over&&!act.querySelector('.rev')){const b=el('button','btn alt rev','Lösung zeigen');b.type='button';b.onclick=()=>reveal();act.append(b)}};
+  let reveal=()=>{};
+
+  if(q.t==='mc'){
+    const order=shuffle(q.opts.map((_,i)=>i));
+    const btns=order.map(i=>{const b=el('button','opt',q.opts[i]);b.type='button';b.dataset.i=i;body.append(b);return b});
+    const lock=()=>btns.forEach(b=>{b.disabled=true;if(+b.dataset.i===q.ans)b.classList.add('ok')});
+    reveal=()=>{lock();ok(true)};
+    btns.forEach(b=>b.onclick=()=>{
+      if(over)return;
+      if(+b.dataset.i===q.ans){lock();ok(false);record(q,true)}
+      else{b.classList.add('bad');b.disabled=true;record(q,false);wrong()}
+    });
+    if(was){lock();ok(false)}
+  }
+  if(q.t==='multi'){
+    const order=shuffle(q.opts.map((_,i)=>i));
+    const btns=order.map(i=>{const b=el('button','opt',q.opts[i]);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{if(over)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');b.classList.remove('bad','ok');fb.className='fb';fb.textContent=''};
+      body.append(b);return b});
+    const paint=()=>btns.forEach(b=>{b.disabled=true;if(q.ans.includes(+b.dataset.i)){b.classList.add('ok');b.setAttribute('aria-pressed','true')}});
+    reveal=()=>{paint();ok(true)};
+    const go=el('button','btn','Prüfen');go.type='button';act.append(go);
+    go.onclick=()=>{
+      const sel=btns.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.i);
+      if(sel.length!==q.ans.length){fb.className='fb hint';fb.textContent=`Wähle genau ${q.ans.length} Antworten.`;return}
+      const good=sel.every(i=>q.ans.includes(i));
+      btns.forEach(b=>{b.classList.remove('ok','bad');if(b.getAttribute('aria-pressed')==='true')b.classList.add(q.ans.includes(+b.dataset.i)?'ok':'bad')});
+      if(good){paint();ok(false);record(q,true)}else{record(q,false);wrong('Eine Auswahl stimmt noch nicht. Ändere sie und prüfe erneut.')}
+    };
+    if(was){paint();ok(false)}
+  }
+  if(q.t==='gap'||q.t==='match'){
+    const answers=q.t==='gap'?q.ans:q.pairs.map(p=>p[1]);
+    const bank=[...new Set(q.t==='gap'?q.bank:[...answers,...q.extra])].sort(collator.compare);
+    const mk=()=>{const s=document.createElement('select');s.append(new Option('wählen …',''));bank.forEach(v=>s.append(new Option(v,v)));
+      s.onchange=()=>{s.classList.remove('ok','bad');fb.className='fb';fb.textContent=''};return s};
+    const sels=[];
+    if(q.t==='gap'){
+      const p=el('p','gaptext');
+      q.text.split(/\{(\d+)\}/).forEach((part,i)=>{if(i%2===0)p.append(document.createTextNode(part));else{const s=mk();sels[+part]=s;p.append(s)}});
+      body.append(p);
+    }else{
+      const rows=el('div','rows');
+      q.pairs.forEach((pr,i)=>{const r=el('div','row');r.append(el('span','',pr[0]));const s=mk();sels[i]=s;r.append(s);rows.append(r)});
+      body.append(rows);
+    }
+    const fill=()=>sels.forEach((s,i)=>{s.value=answers[i];s.disabled=true;s.classList.remove('bad');s.classList.add('ok')});
+    reveal=()=>{fill();ok(true)};
+    const go=el('button','btn','Prüfen');go.type='button';act.append(go);
+    go.onclick=()=>{
+      if(sels.some(s=>!s.value)){fb.className='fb hint';fb.textContent=q.t==='gap'?'Wähle für jede Lücke eine Antwort.':'Ordne jede Zeile zu.';return}
+      const res=sels.map((s,i)=>s.value===answers[i]);
+      if(q.swap&&!res[q.swap[0]]&&!res[q.swap[1]]&&sels[q.swap[0]].value===answers[q.swap[1]]&&sels[q.swap[1]].value===answers[q.swap[0]]){res[q.swap[0]]=res[q.swap[1]]=true}
+      sels.forEach((s,i)=>{s.classList.toggle('ok',res[i]);s.classList.toggle('bad',!res[i])});
+      if(res.every(Boolean)){sels.forEach(s=>s.disabled=true);ok(false);record(q,true)}
+      else{record(q,false);wrong(`${res.filter(Boolean).length} von ${res.length} stimmen. Die roten Felder prüfen.`)}
+    };
+    if(was){fill();ok(false)}
+  }
+  return card;
+}
+
+/* ---------- Seiten ---------- */
+function home(){
+  app.innerHTML='';
+  const total=DS.reduce((n,d)=>n+d.all.length,0),done=DS.reduce((n,d)=>n+count(d),0);
+  const hero=el('div','hero');
+  hero.append(el('div','spectrum'));
+  hero.append(el('div','eyebrow','Chemie · Klasse 9'));
+  hero.append(el('h1','','Alkali- und Erdalkalimetalle'));
+  hero.append(el('p','','Das Lernprogramm zu deinem Arbeitsheft. Fünf Doppelstunden, jede mit Erklärungen, Aufgaben und einem Lernzuwachscheck.'));
+  const how=el('ul','how');
+  how.innerHTML='<li><b>1</b><span>Lies die Erklärung.</span></li><li><b>2</b><span>Löse die Aufgaben. Du bekommst sofort eine Rückmeldung.</span></li><li><b>3</b><span>Teste dich im Lernzuwachscheck. Er gibt keine Note, nur eine Rückmeldung für dich.</span></li>';
+  hero.append(how);
+  const ov=el('div','overall');ov.id='overall';hero.append(ov);
+  app.append(hero);
+  const list=el('ul','list');
+  DS.forEach(d=>{
+    const li=document.createElement('li');
+    const a=el('a','ds');a.href='#ds'+d.id;
+    a.innerHTML=`<span class="dsn">${d.id}</span><span class="dst">${d.titel}</span><span class="arrow" aria-hidden="true">›</span><span class="dss">${d.sub}</span><span class="dsp"><span class="bar"><i id="b${d.id}"></i></span><span id="c${d.id}"></span></span>`;
+    li.append(a);list.append(li);
+  });
+  app.append(list);
+  app.append(el('div','note','<b>Die Experimente machst du im Unterricht.</b> Hier findest du, was du vorher wissen musst und wie du die Ergebnisse auswertest. Dein Fortschritt wird nur in diesem Browser gespeichert, ohne Namen.'));
+  const rb=el('button','ghost','Fortschritt zurücksetzen');rb.type='button';
+  let armed=false;
+  rb.onclick=()=>{if(!armed){armed=true;rb.textContent='Wirklich alles löschen? Nochmal tippen.';return}store.reset();home()};
+  app.append(rb);
+  refresh=()=>{
+    const dn=DS.reduce((n,d)=>n+count(d),0);
+    ov.textContent=`Gesamt: ${dn} von ${total} Aufgaben gelöst`;
+    DS.forEach(d=>{const c=count(d);document.getElementById('b'+d.id).style.width=(100*c/d.all.length)+'%';document.getElementById('c'+d.id).textContent=`${c}/${d.all.length}`});
+  };
+  refresh();
+}
+
+function lesson(d){
+  app.innerHTML='';
+  const top=el('div','top');
+  top.innerHTML=`<div class="topin"><a class="back" href="#">‹ Übersicht</a><div class="topt"><b>DS ${d.id} · ${d.titel}</b><div class="bar"><i id="pb"></i></div></div><small id="pc"></small></div>`;
+  app.append(top);
+  const head=el('div','dshead');
+  head.innerHTML=`<div class="eyebrow">Doppelstunde ${d.id}</div><h1>${d.titel}</h1><p>${d.sub}</p><div class="spectrum"></div>`;
+  app.append(head);
+  const intro=el('section','card');intro.innerHTML=`<h2>Einstieg</h2>${d.einstieg}`;app.append(intro);
+  let n=0;
+  d.sections.forEach((s,i)=>{
+    const c=el('section','card');
+    c.innerHTML=`<h2>${i+1} · ${s.h}</h2>${s.html}`;
+    c.append(el('div','sub','Aufgaben'));
+    s.qs.forEach(q=>{n++;c.append(renderQ(q,'Aufgabe '+(i+1)+'.'+(s.qs.indexOf(q)+1)))});
+    app.append(c);
+  });
+  const ck=el('section','card');
+  ck.innerHTML='<h2>Lernzuwachscheck</h2><p>Kein Test, keine Note. Du siehst nur, was schon sitzt und was du noch einmal lesen solltest.</p>';
+  d.check.forEach((q,i)=>ck.append(renderQ(q,'Frage '+(i+1))));
+  const sc=el('div','score');sc.id='score';ck.append(sc);
+  app.append(ck);
+  const sm=el('section','card');
+  sm.innerHTML='<h2>Zusammenfassung</h2><p>Das nimmst du aus dieser Doppelstunde mit. Schreibe es in deinen Hefter oder klebe die Seite aus dem Arbeitsheft ein.</p>';
+  const g=el('div','sumgrid');
+  d.summary.forEach(x=>g.append(el('div','sumcard',`<h3>${x.h}</h3>${x.html}`)));
+  sm.append(g);app.append(sm);
+  const nav=el('div','navrow');
+  const next=DS.find(x=>x.id===d.id+1);
+  if(next){const a=el('a','btn','Weiter zu DS '+next.id+' ›');a.href='#ds'+next.id;a.style.display='inline-flex';a.style.alignItems='center';a.style.textDecoration='none';nav.append(a)}
+  const b=el('a','btn alt','Zur Übersicht');b.href='#';b.style.display='inline-flex';b.style.alignItems='center';b.style.textDecoration='none';nav.append(b);
+  app.append(nav);
+  refresh=()=>{
+    const c=count(d);
+    document.getElementById('pb').style.width=(100*c/d.all.length)+'%';
+    document.getElementById('pc').textContent=`${c}/${d.all.length}`;
+    const s=store.get();
+    const f=d.check.filter(q=>s.first[q.id]===true).length;
+    const dn=d.check.filter(q=>s.done[q.id]).length;
+    document.getElementById('score').innerHTML=dn===d.check.length
+      ?`<b>${f} von ${d.check.length}</b> beim ersten Versuch richtig.<br>${f===d.check.length?'Stark, das sitzt.':'Lies die Abschnitte zu den Fragen mit Fehlern noch einmal.'}`
+      :`<b>${dn} von ${d.check.length}</b> Fragen beantwortet.`;
+  };
+  refresh();
+}
+
+function route(){
+  const m=/^#ds(\d)$/.exec(location.hash);
+  const d=m&&DS.find(x=>x.id===+m[1]);
+  if(d)lesson(d);else home();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+
+/* Offline-Nutzung: Service Worker (nur über https oder localhost) */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+
+</body>
+</html>{
+  "name": "Lernprogramm Alkalimetalle",
+  "short_name": "Alkalimetalle",
+  "description": "Lernprogramm zum Chemie-Arbeitsheft Alkalimetalle, Klasse 9",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F6FB",
+  "theme_color": "#2457D6",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
+/* Service Worker: legt alle Dateien beim ersten Besuch im Speicher ab.
+   Bei inhaltlichen Änderungen die Versionsnummer erhöhen (z. B. v2). */
+const CACHE='alkali-lernprogramm-v1';
+const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(
+    caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(r=>{
+      if(r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}
+      return r;
+    }).catch(()=>caches.match('./index.html')))
+  );
+});
+
